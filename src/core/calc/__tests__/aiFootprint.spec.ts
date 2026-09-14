@@ -57,9 +57,10 @@ describe('calcAiFootprint', () => {
         carb_advice: { promptTokens: 1, completionTokens: 0, callCount: 1 },
         food_vision: { promptTokens: 1, completionTokens: 0, callCount: 1 },
         food_parse: { promptTokens: 1, completionTokens: 0, callCount: 1 },
+        meal_suggest: { promptTokens: 1, completionTokens: 0, callCount: 1 },
       },
     };
     const result = calcAiFootprint(data);
-    expect(result.perFeature.map((f) => f.feature)).toEqual(['food_parse', 'food_vision', 'carb_advice', 'period_bilan', 'receipt_scan']);
+    expect(result.perFeature.map((f) => f.feature)).toEqual(['food_parse', 'food_vision', 'carb_advice', 'period_bilan', 'receipt_scan', 'meal_suggest']);
   });
 });

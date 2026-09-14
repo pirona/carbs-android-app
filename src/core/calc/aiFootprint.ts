@@ -36,7 +36,7 @@ export interface AiFootprintResult {
   totalMlWater: number;
 }
 
-const FEATURE_ORDER: AiFeatureId[] = ['food_parse', 'food_vision', 'carb_advice', 'period_bilan', 'receipt_scan'];
+const FEATURE_ORDER: AiFeatureId[] = ['food_parse', 'food_vision', 'carb_advice', 'period_bilan', 'receipt_scan', 'meal_suggest'];
 
 export function calcAiFootprint(data: AiFootprintData): AiFootprintResult {
   const perFeature = FEATURE_ORDER.map((feature) => {

@@ -18,6 +18,7 @@ export const STRINGS = {
   'nav.week': { fr: 'Semaine', en: 'Week' },
   'nav.habits': { fr: 'Habitudes', en: 'Habits' },
   'nav.conseils': { fr: 'Conseils', en: 'Advice' },
+  'nav.propositions': { fr: 'Propositions', en: 'Suggestions' },
   'nav.settings': { fr: 'Réglages', en: 'Settings' },
 
   // --- Shared domain labels (core/types.ts: PLAISIR_LEVELS/MEAL_SLOT_ICON keep icon/kcal only,
@@ -369,6 +370,7 @@ export const STRINGS = {
   'aiFeature.carb_advice': { fr: 'Conseil du jour', en: 'Daily advice' },
   'aiFeature.period_bilan': { fr: 'Bilan de période', en: 'Period summary' },
   'aiFeature.receipt_scan': { fr: 'Scan ticket', en: 'Receipt scan' },
+  'aiFeature.meal_suggest': { fr: 'Propositions de repas', en: 'Meal suggestions' },
   'aiFeature.scan': { fr: 'Scan photo (assiette/ticket)', en: 'Photo scan (plate/receipt)' },
 
   // --- src/ui/screens/PhotoScanScreen.ts ---
@@ -447,6 +449,26 @@ export const STRINGS = {
   'conseils.periodHistoryTitle': { fr: '📜 Historique des bilans ({n})', en: '📜 Bilan history ({n})' },
   'conseils.err.bilanFailed': { fr: 'Bilan impossible ({message}) — réessaie plus tard.', en: 'Bilan failed ({message}) — try again later.' },
   'conseils.err.adviceFailed': { fr: 'Conseil impossible ({message}) — réessaie plus tard.', en: 'Advice failed ({message}) — try again later.' },
+
+  'propositions.hint': { fr: 'Propositions de repas basées sur l\'analyse réelle de tes habitudes (fréquence, équilibre nutritionnel) — pas une liste figée.', en: 'Meal suggestions based on a real analysis of your habits (frequency, nutritional balance) — not a fixed list.' },
+  'propositions.modeMeal': { fr: 'Un repas', en: 'One meal' },
+  'propositions.modeDay': { fr: 'Une journée', en: 'A full day' },
+  'propositions.dayTypeLabel': { fr: 'Type de jour', en: 'Day type' },
+  'propositions.dayTypeNotDetected': { fr: 'Le type de jour n\'est pas encore détecté aujourd\'hui — choisis-en un pour cette proposition.', en: 'Today\'s day type isn\'t detected yet — pick one for this suggestion.' },
+  'propositions.notEnoughHistory': { fr: 'ℹ️ Encore peu de recul ({habits} habitude(s), {days} jour(s) d\'historique) — les propositions seront approximatives.', en: 'ℹ️ Still limited history ({habits} habit(s), {days} day(s) of history) — suggestions will be approximate.' },
+  'propositions.remainingBudget': { fr: 'Il reste : {kcal} kcal · P{prot} L{fat} G{carb}', en: 'Remaining: {kcal} kcal · P{prot} F{fat} C{carb}' },
+  'propositions.dayTargets': { fr: 'Cible du jour : {kcal} kcal · P{prot} L{fat} G{carb}', en: 'Day target: {kcal} kcal · P{prot} F{fat} C{carb}' },
+  'propositions.getSuggestion': { fr: '🤖 Proposer', en: '🤖 Suggest' },
+  'propositions.regenerateSuggestion': { fr: '🔄 Proposer autre chose', en: '🔄 Suggest something else' },
+  'propositions.analyzing': { fr: '🤖 Analyse des habitudes en cours…', en: '🤖 Analyzing habits…' },
+  'propositions.suggestionsTitle': { fr: '🤖 Propositions', en: '🤖 Suggestions' },
+  'propositions.dayPlanTitle': { fr: '🤖 Journée proposée', en: '🤖 Suggested day' },
+  'propositions.flaggedTitle': { fr: '⚠️ Signalé dans tes habitudes', en: '⚠️ Flagged in your habits' },
+  'propositions.verdict.bad': { fr: 'à limiter', en: 'to limit' },
+  'propositions.verdict.excess': { fr: 'bon mais trop fréquent', en: 'good but too frequent' },
+  'propositions.sources': { fr: 'Sources : {list}', en: 'Sources: {list}' },
+  'propositions.historyTitle': { fr: '📜 Historique des propositions ({n})', en: '📜 Suggestion history ({n})' },
+  'propositions.err.failed': { fr: 'Proposition impossible ({message}) — réessaie plus tard.', en: 'Suggestion failed ({message}) — try again later.' },
 } as const satisfies Record<string, StringEntry>;
 
 export type StringKey = keyof typeof STRINGS;

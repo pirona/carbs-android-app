@@ -14,6 +14,7 @@ export const DEFAULT_AI_FOOTPRINT: AiFootprintData = {
     carb_advice: { ...EMPTY_USAGE },
     period_bilan: { ...EMPTY_USAGE },
     receipt_scan: { ...EMPTY_USAGE },
+    meal_suggest: { ...EMPTY_USAGE },
   },
 };
 

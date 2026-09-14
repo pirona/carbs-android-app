@@ -156,7 +156,7 @@ export interface LogEntry {
 
 // AI usage/footprint tracking — cumulative counters only (no per-call log), one set per
 // Mistral feature, recomputed into gCO2e/mL live at display time (see core/calc/aiFootprint.ts).
-export type AiFeatureId = 'food_parse' | 'food_vision' | 'carb_advice' | 'period_bilan' | 'receipt_scan';
+export type AiFeatureId = 'food_parse' | 'food_vision' | 'carb_advice' | 'period_bilan' | 'receipt_scan' | 'meal_suggest';
 
 export interface AiFeatureUsage {
   promptTokens: number;

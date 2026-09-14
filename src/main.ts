@@ -10,6 +10,7 @@ import { FoodLogRepo } from './storage/repos/foodLogRepo';
 import { FoodLogHistoryRepo } from './storage/repos/foodLogHistoryRepo';
 import { CarbAdviceHistoryRepo } from './storage/repos/carbAdviceHistoryRepo';
 import { CarbPeriodBilanHistoryRepo } from './storage/repos/carbPeriodBilanHistoryRepo';
+import { MealSuggestHistoryRepo } from './storage/repos/mealSuggestHistoryRepo';
 import { ProfileRepo } from './storage/repos/profileRepo';
 import { AiFootprintRepo } from './storage/repos/aiFootprintRepo';
 import { renderDayScreen, type DayScreenRepos } from './ui/screens/DayScreen';
@@ -19,6 +20,7 @@ import { renderHabitsScreen } from './ui/screens/HabitsScreen';
 import { renderSettingsScreen, type SettingsScreenRepos } from './ui/screens/SettingsScreen';
 import { renderPhotoScanScreen, type PhotoScanScreenRepos } from './ui/screens/PhotoScanScreen';
 import { renderConseilsScreen, type ConseilsScreenRepos } from './ui/screens/ConseilsScreen';
+import { renderPropositionsScreen, type PropositionsScreenRepos } from './ui/screens/PropositionsScreen';
 import { CapgoHealthConnectAdapter } from './integrations/healthConnect/CapgoHealthConnectAdapter';
 import { ThemeRepo } from './storage/repos/themeRepo';
 import { NextcloudRepo } from './storage/repos/nextcloudRepo';
@@ -26,7 +28,7 @@ import { backupToNextcloud, getNextcloudPassword } from './integrations/nextclou
 import { buildExportBlob } from './migration/exportDump';
 import { applyTheme } from './ui/theme';
 import { attachSwipeNav } from './ui/swipeNav';
-import { iconHome, iconTrendingUp, iconPhotoCamera, iconCalendarMonth, iconRestaurantMenu, iconSettings, iconLightbulb } from './ui/icons';
+import { iconHome, iconTrendingUp, iconPhotoCamera, iconCalendarMonth, iconRestaurantMenu, iconSettings, iconLightbulb, iconAutoAwesome } from './ui/icons';
 import { setLang, t, type Lang, type StringKey } from './ui/i18n/strings';
 
 const storage = new PreferencesStorageAdapter();
@@ -40,6 +42,7 @@ const foodLog = new FoodLogRepo(storage);
 const foodLogHistory = new FoodLogHistoryRepo(storage);
 const carbAdviceHistory = new CarbAdviceHistoryRepo(storage);
 const carbPeriodBilanHistory = new CarbPeriodBilanHistoryRepo(storage);
+const mealSuggestHistory = new MealSuggestHistoryRepo(storage);
 const profile = new ProfileRepo(storage);
 const aiFootprint = new AiFootprintRepo(storage);
 const theme = new ThemeRepo(storage);
@@ -87,8 +90,9 @@ const settingsRepos: SettingsScreenRepos = {
 };
 const photoScanRepos: PhotoScanScreenRepos = { habits, foodLog };
 const conseilsRepos: ConseilsScreenRepos = { dayHistory, foodLogHistory, carbAdviceHistory, carbPeriodBilanHistory, profile };
+const propositionsRepos: PropositionsScreenRepos = { habits, foodLogHistory, foodLog, dayHistory, profile, mealSuggestHistory };
 
-type TabId = 'day' | 'progress' | 'scan' | 'week' | 'habits' | 'settings' | 'conseils';
+type TabId = 'day' | 'progress' | 'scan' | 'week' | 'habits' | 'settings' | 'conseils' | 'propositions';
 interface TabDef {
   id: TabId;
   labelKey: StringKey;
@@ -112,9 +116,10 @@ const PRIMARY_TABS: (TabDef & { icon: () => string })[] = [
 // PRIMARY_TABS comment above) — a once-in-a-while check-in after a fully-logged day, not a
 // recurring tab worth the 6th bottom-nav slot M3 doesn't recommend.
 const CONSEILS_TAB: TabDef = { id: 'conseils', labelKey: 'nav.conseils', render: (el) => renderConseilsScreen(el, conseilsRepos) };
+const PROPOSITIONS_TAB: TabDef = { id: 'propositions', labelKey: 'nav.propositions', render: (el) => renderPropositionsScreen(el, propositionsRepos) };
 const SETTINGS_TAB: TabDef = { id: 'settings', labelKey: 'nav.settings', render: (el) => renderSettingsScreen(el, settingsRepos, storage, applyLanguage) };
 
-const ALL_TABS: TabDef[] = [...PRIMARY_TABS, CONSEILS_TAB, SETTINGS_TAB];
+const ALL_TABS: TabDef[] = [...PRIMARY_TABS, CONSEILS_TAB, PROPOSITIONS_TAB, SETTINGS_TAB];
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
@@ -123,6 +128,7 @@ app.innerHTML = `
       <img id="topbar-logo" src="/logo-taco-chick.png" alt="">
       <h1 id="topbar-title"></h1>
       <button class="topbar-icon" id="topbar-conseils" data-tab="conseils" aria-label="">${iconLightbulb()}</button>
+      <button class="topbar-icon" id="topbar-propositions" data-tab="propositions" aria-label="">${iconAutoAwesome()}</button>
       <button class="topbar-icon" id="topbar-settings" data-tab="settings" aria-label="">${iconSettings()}</button>
     </div>
   </header>
@@ -146,6 +152,7 @@ let screen = app.querySelector<HTMLDivElement>('#screen')!;
 let currentTab: TabId = 'day';
 const topbarTitle = app.querySelector<HTMLHeadingElement>('#topbar-title')!;
 const topbarConseils = app.querySelector<HTMLButtonElement>('#topbar-conseils')!;
+const topbarPropositions = app.querySelector<HTMLButtonElement>('#topbar-propositions')!;
 const topbarSettings = app.querySelector<HTMLButtonElement>('#topbar-settings')!;
 const navItems = app.querySelectorAll<HTMLButtonElement>('#tabs [data-tab]');
 
@@ -154,6 +161,7 @@ function showTab(id: TabId) {
   const tab = ALL_TABS.find((t) => t.id === id)!;
   navItems.forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === id));
   topbarConseils.classList.toggle('active', id === 'conseils');
+  topbarPropositions.classList.toggle('active', id === 'propositions');
   topbarSettings.classList.toggle('active', id === 'settings');
   topbarTitle.textContent = t(tab.labelKey);
   // Each screen module attaches its own click/change listeners directly on the container
@@ -184,12 +192,14 @@ function applyLanguage(lang: Lang) {
     btn.querySelector<HTMLSpanElement>('.nav-label')!.textContent = t(PRIMARY_TABS[i].labelKey);
   });
   topbarConseils.setAttribute('aria-label', t('nav.conseils'));
+  topbarPropositions.setAttribute('aria-label', t('nav.propositions'));
   topbarSettings.setAttribute('aria-label', t('nav.settings'));
   showTab(currentTab);
 }
 
 navItems.forEach((btn) => btn.addEventListener('click', () => showTab(btn.dataset.tab as TabId)));
 topbarConseils.addEventListener('click', () => showTab('conseils'));
+topbarPropositions.addEventListener('click', () => showTab('propositions'));
 topbarSettings.addEventListener('click', () => showTab('settings'));
 
 // Scoped to the 5 bottom-nav destinations, same "not a several-times-a-day destination"

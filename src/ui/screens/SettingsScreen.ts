@@ -52,6 +52,7 @@ const AI_FEATURE_LABEL_KEY: Record<AiFeatureId, StringKey> = {
   carb_advice: 'aiFeature.carb_advice',
   period_bilan: 'aiFeature.period_bilan',
   receipt_scan: 'aiFeature.receipt_scan',
+  meal_suggest: 'aiFeature.meal_suggest',
 };
 const RETRO_BUCKET_LABEL_KEY: Record<RetroBucketId, StringKey> = {
   food_parse: 'aiFeature.food_parse',
