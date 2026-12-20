@@ -25,6 +25,14 @@ invisible cost visible, so using AI stays a deliberate choice rather than a refl
 [`src/core/calc/aiFootprint.ts`](src/core/calc/aiFootprint.ts) for the exact methodology and
 sources.
 
+## Install
+
+1. Download the latest APK from the [Releases page](https://github.com/pirona/carbs-android-app/releases/latest).
+2. Open it on your phone (Android 8.0 or later) and allow installation from this source.
+
+The APKs are debug builds: this is a personal app, not distributed through a store. The AI
+features are optional and need your own Mistral API key, entered in Settings.
+
 ## Data & AI sources
 
 - Nutrition data for photo/barcode scans: [OpenFoodFacts](https://world.openfoodfacts.org/) and
